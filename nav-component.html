@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="PEG Security navigation component - PSIRA-registered private security company serving Mpumalanga, South Africa. Armed response, K9 units, CCTV, event security.">
+<title>PEG Security - Navigation Component</title>
+<link rel="icon" type="image/png" href="images/PEG-Security-Logo-no-BG.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* =========================================
+   CSS VARIABLES
+   ========================================= */
+:root {
+  --black: #0a0a0a;
+  --dark: #111111;
+  --surface: #1a1a1a;
+  --surface-2: #252525;
+  --gold: #D0B96D;
+  --gold-dim: rgba(208, 185, 109, 0.15);
+  --gold-glow: rgba(208, 185, 109, 0.35);
+  --white: #f0f0f0;
+  --white-bright: #ffffff;
+  --muted: rgba(255, 255, 255, 0.5);
+  --red: #B91C1C;
+  --red-glow: rgba(185, 28, 28, 0.4);
+  --font-display: 'Montserrat', sans-serif;
+  --font-body: 'Poppins', sans-serif;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; cursor: pointer; }
+img { display: block; max-width: 100%; }
+.container { width: 90%; max-width: 1320px; margin: 0 auto; }
+
+/* Noise overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9990;
+  opacity: .5;
+}
+
+/* =========================================
+   NAVIGATION - DESKTOP
+   ========================================= */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 20px 0;
+  transition: padding 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
+}
+
+.nav.scrolled {
+  padding: 12px 0;
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  box-shadow: 0 1px 0 rgba(208, 185, 109, 0.08), 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Brand */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 110;
+}
+.nav-brand img {
+  height: 42px;
+  width: auto;
+  transition: transform 0.3s ease;
+}
+.nav-brand:hover img {
+  transform: scale(1.05);
+}
+.nav-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+.nav-brand-name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: 3px;
+  color: var(--white-bright);
+  line-height: 1;
+}
+.nav-brand-tagline {
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.7;
+  margin-top: 2px;
+}
+
+/* Nav links */
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-link {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  position: relative;
+  padding: 8px 0;
+  transition: color 0.3s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--gold);
+  transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.nav-link:hover {
+  color: var(--white-bright);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link.active {
+  color: var(--gold);
+}
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Emergency CTA */
+.nav-emergency {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  background: var(--red);
+  border: none;
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--white-bright);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-emergency::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(-100%);
+  transition: transform 0.4s ease;
+}
+
+.nav-emergency:hover::before {
+  transform: translateX(0);
+}
+
+.nav-emergency:hover {
+  box-shadow: 0 0 30px rgba(185, 28, 28, 0.4);
+  transform: translateY(-1px);
+}
+
+.nav-emergency i {
+  font-size: 13px;
+  animation: emergencyPulseIcon 2s ease-in-out infinite;
+}
+
+@keyframes emergencyPulseIcon {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+/* =========================================
+   MEGA MENU DROPDOWN
+   ========================================= */
+.nav-item-services {
+  position: relative;
+}
+
+.mega-dropdown {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(10, 10, 10, 0.98);
+  backdrop-filter: blur(30px) saturate(1.3);
+  -webkit-backdrop-filter: blur(30px) saturate(1.3);
+  border-bottom: 1px solid rgba(208, 185, 109, 0.12);
+  z-index: 95;
+  transform: translateY(-100%);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              opacity 0.3s ease;
+  pointer-events: none;
+  padding-top: 80px; /* clear the nav bar */
+}
+
+/* Gold accent line at top */
+.mega-dropdown::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 5%, var(--gold) 30%, var(--gold) 70%, transparent 95%);
+  opacity: 0.6;
+}
+
+.mega-dropdown.active {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mega-inner {
+  max-width: 1320px;
+  width: 90%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 40px;
+  padding: 40px 0 48px;
+}
+
+/* Service links grid */
+.mega-services {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.mega-service-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 6px;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.mega-service-item:hover,
+.mega-service-item.preview-active {
+  background: rgba(208, 185, 109, 0.06);
+  border-color: rgba(208, 185, 109, 0.1);
+}
+
+.mega-service-icon {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(208, 185, 109, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.mega-service-item:hover .mega-service-icon,
+.mega-service-item.preview-active .mega-service-icon {
+  border-color: var(--gold);
+  background: var(--gold-dim);
+  transform: scale(1.05);
+}
+
+.mega-service-icon i {
+  font-size: 16px;
+  color: var(--gold);
+}
+
+.mega-service-text h4 {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--white-bright);
+  margin-bottom: 3px;
+  transition: color 0.3s ease;
+}
+
+.mega-service-item:hover .mega-service-text h4,
+.mega-service-item.preview-active .mega-service-text h4 {
+  color: var(--gold);
+}
+
+.mega-service-text p {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+  line-height: 1.3;
+}
+
+/* Preview panel */
+.mega-preview {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  height: 320px;
+  border: 1px solid rgba(208, 185, 109, 0.1);
+}
+
+.mega-preview-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.6s ease;
+  transform: scale(1.05);
+}
+
+.mega-preview-image.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.mega-preview-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+    rgba(10, 10, 10, 0.9) 0%,
+    rgba(10, 10, 10, 0.2) 50%,
+    transparent 100%
+  );
+  z-index: 2;
+}
+
+.mega-preview-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px 24px;
+  z-index: 3;
+}
+
+.mega-preview-label h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--white-bright);
+  margin-bottom: 4px;
+  transition: opacity 0.3s ease;
+}
+
+.mega-preview-label span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.8;
+}
+
+/* Mega footer */
+.mega-footer {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.mega-footer-link {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.mega-footer-link:hover {
+  color: #e0ca7e;
+}
+
+.mega-footer-link i {
+  font-size: 10px;
+  transition: transform 0.3s ease;
+}
+
+.mega-footer-link:hover i {
+  transform: translateX(4px);
+}
+
+.mega-footer-emergency {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--red);
+}
+
+.mega-footer-emergency i {
+  animation: emergencyPulseIcon 2s ease-in-out infinite;
+}
+
+/* Mega backdrop (darkens page behind) */
+.mega-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 90;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  cursor: pointer;
+}
+
+.mega-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* =========================================
+   HAMBURGER
+   ========================================= */
+.hamburger {
+  display: none;
+  width: 32px;
+  height: 24px;
+  position: relative;
+  cursor: pointer;
+  z-index: 120;
+}
+
+.hamburger span {
+  display: block;
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--white);
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  transform-origin: center;
+}
+
+.hamburger span:nth-child(1) { top: 0; }
+.hamburger span:nth-child(2) { top: 11px; width: 70%; }
+.hamburger span:nth-child(3) { top: 22px; }
+
+.hamburger.active span:nth-child(1) {
+  top: 11px;
+  transform: rotate(45deg);
+  background: var(--gold);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+  width: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  top: 11px;
+  transform: rotate(-45deg);
+  background: var(--gold);
+}
+
+/* =========================================
+   MOBILE MENU - Full screen takeover
+   ========================================= */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  background: var(--black);
+  z-index: 105;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 100px 40px 120px;
+  overflow-y: auto;
+  /* Circle reveal from hamburger position */
+  clip-path: circle(0% at calc(100% - 48px) 32px);
+  transition: clip-path 0.7s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.mobile-menu.active {
+  clip-path: circle(150% at calc(100% - 48px) 32px);
+}
+
+/* Background texture for mobile menu */
+.mobile-menu::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 20%, rgba(208, 185, 109, 0.04) 0%, transparent 60%),
+              radial-gradient(ellipse at 30% 80%, rgba(185, 28, 28, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.mobile-menu-inner {
+  position: relative;
+  z-index: 2;
+}
+
+/* Mobile nav links */
+.mobile-nav-link {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 7vw, 56px);
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--white);
+  padding: 12px 0;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: color 0.3s ease, opacity 0.5s ease, transform 0.5s ease;
+  position: relative;
+}
+
+.mobile-menu.active .mobile-nav-link {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger animations */
+.mobile-menu.active .mobile-nav-link:nth-child(1) { transition-delay: 0.15s; }
+.mobile-menu.active .mobile-nav-link:nth-child(2) { transition-delay: 0.25s; }
+.mobile-menu.active .mobile-nav-link:nth-child(3) { transition-delay: 0.35s; }
+.mobile-menu.active .mobile-nav-link:nth-child(4) { transition-delay: 0.45s; }
+.mobile-menu.active .mobile-nav-link:nth-child(5) { transition-delay: 0.55s; }
+.mobile-menu.active .mobile-nav-link:nth-child(6) { transition-delay: 0.65s; }
+
+.mobile-nav-link:hover {
+  color: var(--gold);
+}
+
+.mobile-nav-link.active {
+  color: var(--gold);
+}
+
+/* Gold line next to active */
+.mobile-nav-link.active::before {
+  content: '';
+  position: absolute;
+  left: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 60%;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+/* Mobile services accordion */
+.mobile-services-toggle {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-services-toggle .toggle-arrow {
+  font-size: 14px;
+  color: var(--gold);
+  transition: transform 0.3s ease;
+  display: inline-block;
+}
+
+.mobile-services-toggle.expanded .toggle-arrow {
+  transform: rotate(180deg);
+}
+
+.mobile-services-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              padding 0.3s ease;
+  padding: 0 0 0 8px;
+}
+
+.mobile-services-panel.expanded {
+  max-height: 600px;
+  padding: 8px 0 8px 8px;
+}
+
+.mobile-service-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-body);
+  font-size: clamp(15px, 3.5vw, 20px);
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 10px 0;
+  transition: color 0.3s ease, transform 0.3s ease;
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+.mobile-services-panel.expanded .mobile-service-link {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.mobile-services-panel.expanded .mobile-service-link:nth-child(1) { transition-delay: 0.05s; }
+.mobile-services-panel.expanded .mobile-service-link:nth-child(2) { transition-delay: 0.1s; }
+.mobile-services-panel.expanded .mobile-service-link:nth-child(3) { transition-delay: 0.15s; }
+.mobile-services-panel.expanded .mobile-service-link:nth-child(4) { transition-delay: 0.2s; }
+.mobile-services-panel.expanded .mobile-service-link:nth-child(5) { transition-delay: 0.25s; }
+.mobile-services-panel.expanded .mobile-service-link:nth-child(6) { transition-delay: 0.3s; }
+.mobile-services-panel.expanded .mobile-service-link:nth-child(7) { transition-delay: 0.35s; }
+.mobile-services-panel.expanded .mobile-service-link:nth-child(8) { transition-delay: 0.4s; }
+
+.mobile-service-link:hover {
+  color: var(--gold);
+  transform: translateX(8px);
+}
+
+.mobile-service-link i {
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(208, 185, 109, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+/* Mobile emergency CTA - fixed bottom */
+.mobile-emergency-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background: var(--red);
+  z-index: 106;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--white-bright);
+  opacity: 0;
+  transform: translateY(100%);
+  transition: opacity 0.4s ease 0.3s, transform 0.4s ease 0.3s;
+  animation: none;
+}
+
+.mobile-menu.active ~ .mobile-emergency-bar {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mobile-emergency-bar i {
+  font-size: 18px;
+  animation: emergencyPulseIcon 2s ease-in-out infinite;
+}
+
+.mobile-emergency-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gold);
+  opacity: 0.5;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 1024px) {
+  .nav-links,
+  .nav-emergency,
+  .mega-dropdown,
+  .mega-backdrop { display: none; }
+  .hamburger { display: block; }
+}
+
+@media (max-width: 480px) {
+  .mobile-menu { padding: 80px 24px 120px; }
+  .nav-brand-tagline { display: none; }
+}
+
+/* =========================================
+   DEMO HERO SECTION
+   ========================================= */
+.demo-hero {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.demo-hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url('images/hero-team-lineup.jpg') center/cover no-repeat;
+}
+
+.demo-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    rgba(10, 10, 10, 0.2) 0%,
+    rgba(10, 10, 10, 0.5) 40%,
+    rgba(10, 10, 10, 0.92) 85%,
+    var(--black) 100%
+  );
+}
+
+.demo-hero-side {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 10, 10, 0.85) 0%, rgba(10, 10, 10, 0.3) 40%, transparent 70%);
+}
+
+.demo-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 140px clamp(30px, 5vw, 80px) clamp(60px, 8vh, 120px);
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.demo-hero-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.demo-hero-tag::before {
+  content: '';
+  width: 40px;
+  height: 2px;
+  background: var(--gold);
+}
+
+.demo-hero-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3rem, 8vw + 1rem, 7rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  margin-bottom: 28px;
+}
+
+.demo-hero-title .gold { color: var(--gold); }
+
+.demo-hero-subtitle {
+  font-size: clamp(0.9rem, 0.5vw + 0.75rem, 1.05rem);
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.7;
+  max-width: 560px;
+  margin-bottom: 40px;
+}
+
+.demo-hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 32px;
+  background: var(--gold);
+  color: var(--black);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-gold:hover {
+  background: #e0ca7e;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px rgba(208, 185, 109, 0.2);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 32px;
+  border: 1px solid rgba(208, 185, 109, 0.3);
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-outline:hover {
+  border-color: var(--gold);
+  background: var(--gold-dim);
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 3;
+}
+
+.scroll-indicator span {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: var(--surface-2);
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-line::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--gold);
+  animation: scrollDown 2s ease-in-out infinite;
+}
+
+@keyframes scrollDown {
+  0% { top: -100%; }
+  100% { top: 100%; }
+}
+
+/* Demo content sections */
+.demo-section {
+  padding: 120px 0;
+  position: relative;
+}
+
+.demo-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw + 0.5rem, 3.5rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.demo-section h2 .gold { color: var(--gold); }
+
+.demo-section p {
+  font-size: clamp(0.9rem, 0.5vw + 0.75rem, 1.05rem);
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 640px;
+}
+
+.demo-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.demo-card {
+  background: var(--surface);
+  border: 1px solid var(--surface-2);
+  padding: 40px 28px;
+  transition: all 0.4s ease;
+}
+
+.demo-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold-dim);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.demo-card i {
+  font-size: 28px;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.demo-card h3 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--white-bright);
+  margin-bottom: 10px;
+}
+
+.demo-card p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: none;
+}
+
+@media (max-width: 768px) {
+  .demo-cards { grid-template-columns: 1fr; }
+}
+
+/* Demo footer (minimal) */
+.demo-footer {
+  padding: 40px 0;
+  border-top: 1px solid var(--surface);
+  text-align: center;
+}
+
+.demo-footer p {
+  font-size: 12px;
+  color: var(--muted);
+  max-width: none;
+}
+
+/* =========================================
+   SCROLL PROGRESS
+   ========================================= */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), #e8d48b);
+  z-index: 9997;
+  width: 0%;
+  transition: width 0.1s linear;
+}
+</style>
+</head>
+<body>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ===== NAVIGATION ===== -->
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+
+    <!-- Brand -->
+    <a href="index-v3.html" class="nav-brand">
+      <img src="images/PEG-Security-Logo-no-BG.png" alt="PEG Security" width="42" height="42">
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">PEG SECURITY</span>
+        <span class="nav-brand-tagline">The Force Behind Your Safety</span>
+      </div>
+    </a>
+
+    <!-- Desktop links -->
+    <ul class="nav-links">
+      <li><a href="index-v3.html" class="nav-link active">Home</a></li>
+      <li class="nav-item-services">
+        <a href="services-v2.html" class="nav-link" id="servicesToggle">Services <i class="fas fa-chevron-down" style="font-size:8px;margin-left:4px;transition:transform 0.3s ease;vertical-align:middle;opacity:0.5"></i></a>
+      </li>
+      <li><a href="about-v2.html" class="nav-link">About</a></li>
+      <li><a href="sectors.html" class="nav-link">Sectors</a></li>
+      <li><a href="leadership-v2.html" class="nav-link">Leadership</a></li>
+      <li><a href="contact-v2.html" class="nav-link">Contact</a></li>
+    </ul>
+
+    <!-- Emergency CTA -->
+    <a href="tel:0794139180" class="nav-emergency">
+      <i class="fas fa-phone-alt"></i>
+      <span>24/7 Response</span>
+    </a>
+
+    <!-- Hamburger -->
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+  </div>
+</nav>
+
+<!-- ===== MEGA DROPDOWN ===== -->
+<div class="mega-dropdown" id="megaDropdown">
+  <div class="mega-inner">
+
+    <!-- Service links (2x4 grid) -->
+    <div class="mega-services">
+      <a href="armed-response.html" class="mega-service-item" data-preview="armed-response" data-label="Armed Response">
+        <div class="mega-service-icon"><i class="fas fa-shield-halved"></i></div>
+        <div class="mega-service-text">
+          <h4>Armed Response</h4>
+          <p>24/7 rapid deployment tactical teams</p>
+        </div>
+      </a>
+      <a href="k9-unit.html" class="mega-service-item" data-preview="k9" data-label="K9 Unit">
+        <div class="mega-service-icon"><i class="fas fa-dog"></i></div>
+        <div class="mega-service-text">
+          <h4>K9 Unit</h4>
+          <p>Belgian Malinois patrol and detection</p>
+        </div>
+      </a>
+      <a href="cctv.html" class="mega-service-item" data-preview="cctv" data-label="CCTV Monitoring">
+        <div class="mega-service-icon"><i class="fas fa-video"></i></div>
+        <div class="mega-service-text">
+          <h4>CCTV Monitoring</h4>
+          <p>24/7 surveillance and recording</p>
+        </div>
+      </a>
+      <a href="access-control.html" class="mega-service-item" data-preview="access" data-label="Access Control">
+        <div class="mega-service-icon"><i class="fas fa-fingerprint"></i></div>
+        <div class="mega-service-text">
+          <h4>Access Control</h4>
+          <p>Biometric and RFID entry systems</p>
+        </div>
+      </a>
+      <a href="site-guarding.html" class="mega-service-item" data-preview="guarding" data-label="Site Guarding">
+        <div class="mega-service-icon"><i class="fas fa-building-shield"></i></div>
+        <div class="mega-service-text">
+          <h4>Site Guarding</h4>
+          <p>Static guards and mobile patrols</p>
+        </div>
+      </a>
+      <a href="event-security.html" class="mega-service-item" data-preview="events" data-label="Event Security">
+        <div class="mega-service-icon"><i class="fas fa-calendar-check"></i></div>
+        <div class="mega-service-text">
+          <h4>Event Security</h4>
+          <p>Crowd management and VIP protection</p>
+        </div>
+      </a>
+      <a href="riot-control.html" class="mega-service-item" data-preview="riot" data-label="Riot & Tactical">
+        <div class="mega-service-icon"><i class="fas fa-helmet-safety"></i></div>
+        <div class="mega-service-text">
+          <h4>Riot & Tactical</h4>
+          <p>Shield formations and crowd control</p>
+        </div>
+      </a>
+      <a href="drone-surveillance.html" class="mega-service-item" data-preview="drone" data-label="Drone Surveillance">
+        <div class="mega-service-icon"><i class="fas fa-satellite-dish"></i></div>
+        <div class="mega-service-text">
+          <h4>Drone Surveillance</h4>
+          <p>Aerial monitoring and thermal imaging</p>
+        </div>
+      </a>
+    </div>
+
+    <!-- Preview panel -->
+    <div class="mega-preview">
+      <div class="mega-preview-image active" id="previewDefault" style="background-image:url('images/audi-officers-tactical.jpg')"></div>
+      <div class="mega-preview-image" data-preview-img="armed-response" style="background-image:url('images/audi-officers-tactical.jpg')"></div>
+      <div class="mega-preview-image" data-preview-img="k9" style="background-image:url('images/k9-handler-portrait.jpg')"></div>
+      <div class="mega-preview-image" data-preview-img="cctv" style="background-image:url('images/peg-cctv-monitoring.jpg')"></div>
+      <div class="mega-preview-image" data-preview-img="access" style="background-image:url('images/peg-access-control-install.jpg')"></div>
+      <div class="mega-preview-image" data-preview-img="guarding" style="background-image:url('images/site-guard-post.jpeg')"></div>
+      <div class="mega-preview-image" data-preview-img="events" style="background-image:url('images/events-peg-tent-overview.jpg')"></div>
+      <div class="mega-preview-image" data-preview-img="riot" style="background-image:url('images/riot-team-shields-formation-1.jpeg')"></div>
+      <div class="mega-preview-image" data-preview-img="drone" style="background-image:url('images/drone-surveillance.jpg')"></div>
+      <div class="mega-preview-overlay"></div>
+      <div class="mega-preview-label">
+        <span>PEG Security</span>
+        <h3 id="previewTitle">Armed Response</h3>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="mega-footer">
+      <a href="services-v2.html" class="mega-footer-link">
+        View All Services <i class="fas fa-arrow-right"></i>
+      </a>
+      <a href="tel:0794139180" class="mega-footer-emergency">
+        <i class="fas fa-phone-alt"></i> 079 413 9180
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<!-- Mega backdrop -->
+<div class="mega-backdrop" id="megaBackdrop"></div>
+
+<!-- ===== MOBILE MENU ===== -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-inner">
+    <a href="index-v3.html" class="mobile-nav-link active">Home</a>
+
+    <div class="mobile-nav-link mobile-services-toggle" id="mobileServicesToggle">
+      Services <i class="fas fa-chevron-down toggle-arrow"></i>
+    </div>
+    <div class="mobile-services-panel" id="mobileServicesPanel">
+      <a href="armed-response.html" class="mobile-service-link"><i class="fas fa-shield-halved"></i> Armed Response</a>
+      <a href="k9-unit.html" class="mobile-service-link"><i class="fas fa-dog"></i> K9 Unit</a>
+      <a href="cctv.html" class="mobile-service-link"><i class="fas fa-video"></i> CCTV Monitoring</a>
+      <a href="access-control.html" class="mobile-service-link"><i class="fas fa-fingerprint"></i> Access Control</a>
+      <a href="site-guarding.html" class="mobile-service-link"><i class="fas fa-building-shield"></i> Site Guarding</a>
+      <a href="event-security.html" class="mobile-service-link"><i class="fas fa-calendar-check"></i> Event Security</a>
+      <a href="riot-control.html" class="mobile-service-link"><i class="fas fa-helmet-safety"></i> Riot & Tactical</a>
+      <a href="drone-surveillance.html" class="mobile-service-link"><i class="fas fa-satellite-dish"></i> Drone Surveillance</a>
+    </div>
+
+    <a href="about-v2.html" class="mobile-nav-link">About</a>
+    <a href="sectors.html" class="mobile-nav-link">Sectors</a>
+    <a href="leadership-v2.html" class="mobile-nav-link">Leadership</a>
+    <a href="contact-v2.html" class="mobile-nav-link">Contact</a>
+  </div>
+</div>
+
+<!-- Mobile emergency bar (visible when menu open) -->
+<a href="tel:0794139180" class="mobile-emergency-bar" id="mobileEmergency">
+  <i class="fas fa-phone-alt"></i>
+  <span>079 413 9180</span>
+</a>
+
+
+<!-- ===== DEMO HERO ===== -->
+<section class="demo-hero">
+  <div class="demo-hero-bg"></div>
+  <div class="demo-hero-overlay"></div>
+  <div class="demo-hero-side"></div>
+  <div class="demo-hero-content">
+    <div class="demo-hero-tag"><span>Mpumalanga's Premier Security Force</span></div>
+    <h1 class="demo-hero-title">
+      The Force<br>Behind Your <span class="gold">Safety</span>
+    </h1>
+    <p class="demo-hero-subtitle">Armed response, K9 units, CCTV monitoring, and tactical operations. PSIRA registered. Protecting communities and businesses 24/7 across Mpumalanga.</p>
+    <div class="demo-hero-actions">
+      <a href="contact-v2.html" class="btn-gold"><span>Get Protected</span> <i class="fas fa-arrow-right"></i></a>
+      <a href="services-v2.html" class="btn-outline"><span>Our Services</span> <i class="fas fa-chevron-right" style="font-size:11px"></i></a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- Demo content to enable scroll testing -->
+<section class="demo-section">
+  <div class="container">
+    <h2>Navigation <span class="gold">Demo</span></h2>
+    <p>Scroll down to see the navigation bar transition from transparent to dark with blur. Hover over "Services" to see the mega dropdown with live preview images.</p>
+    <div class="demo-cards">
+      <div class="demo-card">
+        <i class="fas fa-desktop"></i>
+        <h3>Desktop Mega Menu</h3>
+        <p>Full-width panel slides down with 2x4 service grid and live preview image that changes on hover.</p>
+      </div>
+      <div class="demo-card">
+        <i class="fas fa-mobile-screen-button"></i>
+        <h3>Mobile Takeover</h3>
+        <p>Cinematic circle-reveal from hamburger position. Staggered text entrance and expandable services accordion.</p>
+      </div>
+      <div class="demo-card">
+        <i class="fas fa-wand-magic-sparkles"></i>
+        <h3>Micro-interactions</h3>
+        <p>Hamburger-to-X morph, scroll-triggered blur nav, emergency pulse, gold hover states, and preview image transitions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="demo-section" style="background:var(--dark)">
+  <div class="container">
+    <h2>Active Page <span class="gold">Highlighting</span></h2>
+    <p>The current page link is highlighted in gold with an underline. Change the <code style="background:var(--surface);padding:2px 8px;border-radius:3px;font-size:13px">data-active-page</code> attribute on the body tag to test different active states.</p>
+  </div>
+</section>
+
+<section class="demo-section">
+  <div class="container">
+    <h2>Integration <span class="gold">Guide</span></h2>
+    <p>Copy the nav, mega-dropdown, mega-backdrop, mobile-menu, and mobile-emergency-bar HTML blocks. Include the CSS in your page styles and the JS at the bottom. Set the active page by adding <code style="background:var(--surface);padding:2px 8px;border-radius:3px;font-size:13px">class="active"</code> to the correct nav-link.</p>
+  </div>
+</section>
+
+<footer class="demo-footer">
+  <div class="container">
+    <p>PEG Security Navigation Component - Production Ready</p>
+  </div>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+(function() {
+  'use strict';
+
+  // --- Scroll: nav darkening + progress bar ---
+  var nav = document.getElementById('nav');
+  var scrollProgress = document.getElementById('scrollProgress');
+
+  function onScroll() {
+    var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    var scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+
+    // Nav state
+    if (scrollTop > 60) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+
+    // Progress bar
+    scrollProgress.style.width = progress + '%';
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // --- Mega dropdown (desktop) ---
+  var servicesToggle = document.getElementById('servicesToggle');
+  var megaDropdown = document.getElementById('megaDropdown');
+  var megaBackdrop = document.getElementById('megaBackdrop');
+  var previewTitle = document.getElementById('previewTitle');
+  var serviceItems = document.querySelectorAll('.mega-service-item');
+  var previewImages = document.querySelectorAll('.mega-preview-image[data-preview-img]');
+  var previewDefault = document.getElementById('previewDefault');
+  var chevronIcon = servicesToggle ? servicesToggle.querySelector('i') : null;
+  var megaOpen = false;
+
+  function openMega() {
+    if (megaOpen) return;
+    megaOpen = true;
+    megaDropdown.classList.add('active');
+    megaBackdrop.classList.add('active');
+    if (chevronIcon) chevronIcon.style.transform = 'rotate(180deg)';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMega() {
+    if (!megaOpen) return;
+    megaOpen = false;
+    megaDropdown.classList.remove('active');
+    megaBackdrop.classList.remove('active');
+    if (chevronIcon) chevronIcon.style.transform = 'rotate(0deg)';
+    document.body.style.overflow = '';
+  }
+
+  if (servicesToggle) {
+    servicesToggle.addEventListener('mouseenter', function() {
+      if (window.innerWidth > 1024) openMega();
+    });
+
+    servicesToggle.addEventListener('click', function(e) {
+      if (window.innerWidth > 1024) {
+        e.preventDefault();
+        if (megaOpen) closeMega();
+        else openMega();
+      }
+    });
+  }
+
+  if (megaDropdown) {
+    megaDropdown.addEventListener('mouseleave', function(e) {
+      // Only close if mouse is truly leaving (not going to nav)
+      var rect = megaDropdown.getBoundingClientRect();
+      if (e.clientY > rect.bottom || e.clientX < rect.left || e.clientX > rect.right) {
+        closeMega();
+      }
+    });
+  }
+
+  if (megaBackdrop) {
+    megaBackdrop.addEventListener('click', closeMega);
+  }
+
+  // Keep mega open when hovering between services link and dropdown
+  if (nav) {
+    nav.addEventListener('mouseleave', function(e) {
+      if (megaOpen) {
+        var dropRect = megaDropdown.getBoundingClientRect();
+        // Only close if mouse goes above nav or outside horizontally
+        if (e.clientY < 0 || e.clientX < dropRect.left || e.clientX > dropRect.right) {
+          closeMega();
+        }
+      }
+    });
+  }
+
+  // Close on Escape
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      closeMega();
+      closeMobileMenu();
+    }
+  });
+
+  // Preview image switching
+  serviceItems.forEach(function(item) {
+    item.addEventListener('mouseenter', function() {
+      var previewKey = item.getAttribute('data-preview');
+      var label = item.getAttribute('data-label');
+
+      // Update title
+      if (previewTitle && label) previewTitle.textContent = label;
+
+      // Hide all preview images
+      previewDefault.classList.remove('active');
+      previewImages.forEach(function(img) { img.classList.remove('active'); });
+
+      // Show matching preview
+      var target = document.querySelector('[data-preview-img="' + previewKey + '"]');
+      if (target) target.classList.add('active');
+
+      // Highlight active service item
+      serviceItems.forEach(function(si) { si.classList.remove('preview-active'); });
+      item.classList.add('preview-active');
+    });
+  });
+
+  // Reset preview on leave
+  var megaServices = document.querySelector('.mega-services');
+  if (megaServices) {
+    megaServices.addEventListener('mouseleave', function() {
+      previewImages.forEach(function(img) { img.classList.remove('active'); });
+      previewDefault.classList.add('active');
+      serviceItems.forEach(function(si) { si.classList.remove('preview-active'); });
+      if (previewTitle) previewTitle.textContent = 'Armed Response';
+    });
+  }
+
+  // --- Hamburger + Mobile menu ---
+  var hamburger = document.getElementById('hamburger');
+  var mobileMenu = document.getElementById('mobileMenu');
+
+  function openMobileMenu() {
+    hamburger.classList.add('active');
+    mobileMenu.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMobileMenu() {
+    hamburger.classList.remove('active');
+    mobileMenu.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  if (hamburger) {
+    hamburger.addEventListener('click', function() {
+      if (mobileMenu.classList.contains('active')) {
+        closeMobileMenu();
+      } else {
+        openMobileMenu();
+      }
+    });
+  }
+
+  // Mobile services accordion
+  var mobileServicesToggle = document.getElementById('mobileServicesToggle');
+  var mobileServicesPanel = document.getElementById('mobileServicesPanel');
+
+  if (mobileServicesToggle && mobileServicesPanel) {
+    mobileServicesToggle.addEventListener('click', function() {
+      mobileServicesToggle.classList.toggle('expanded');
+      mobileServicesPanel.classList.toggle('expanded');
+    });
+  }
+
+  // Close mobile menu on link click
+  var mobileNavLinks = document.querySelectorAll('.mobile-nav-link:not(.mobile-services-toggle), .mobile-service-link');
+  mobileNavLinks.forEach(function(link) {
+    link.addEventListener('click', function() {
+      closeMobileMenu();
+    });
+  });
+
+})();
+</script>
+</body>
+</html>

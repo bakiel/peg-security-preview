@@ -1,0 +1,7 @@
+aleph_creative_hub/
+*.md
+!README.md
+about-script.js
+about-styles.css
+.github/
+nav-component.html
