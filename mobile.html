@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PEG Security - Mpumalanga's Premier Security Force</title>
+<meta name="description" content="PEG Security - PSIRA registered private security in Mpumalanga. Armed response, K9 units, CCTV, site guarding. 24/7 protection.">
+<meta property="og:title" content="PEG Security - The Force Behind Your Safety">
+<meta property="og:description" content="Armed response, K9 units, tactical operations. PSIRA registered. 24/7.">
+<meta property="og:image" content="https://bakiel.github.io/peg-security-preview/images/peg-security-whatsapp-share.jpg">
+<meta property="og:locale" content="en_ZA">
+<link rel="icon" type="image/png" href="images/PEG-Security-Logo-no-BG.png">
+<link rel="preload" as="image" href="images/hero-team-lineup.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* === RESET & BASE === */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden;width:100%;max-width:100vw}
+body{
+  font-family:'Poppins',sans-serif;
+  background:#0a0a0a;
+  color:#f0f0f0;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+a{color:inherit;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:rgba(208,185,109,0.15)}
+button{cursor:pointer;border:none;background:none;font-family:inherit;touch-action:manipulation;-webkit-tap-highlight-color:rgba(208,185,109,0.15)}
+img{display:block;max-width:100%;overflow-wrap:break-word}
+ul,ol{list-style:none}
+p,h1,h2,h3,h4,span,a,li{max-width:100%;overflow-wrap:break-word}
+input,textarea,select{font-size:16px}
+
+/* === VARIABLES === */
+:root{
+  --black:#0a0a0a;
+  --dark:#111111;
+  --surface:#1a1a1a;
+  --surface-2:#222222;
+  --gold:#D0B96D;
+  --gold-dim:rgba(208,185,109,0.15);
+  --white:#f0f0f0;
+  --white-bright:#ffffff;
+  --muted:rgba(255,255,255,0.65);
+  --red:#B91C1C;
+}
+
+/* === SCROLL REVEAL === */
+.sr{opacity:0;transform:translateY(20px);transition:opacity 0.5s ease,transform 0.5s ease}
+.sr.visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .sr{opacity:1;transform:none;transition:none}
+}
+
+/* === STICKY NAV === */
+.nav{
+  position:fixed;top:0;left:0;right:0;
+  height:56px;
+  background:rgba(10,10,10,0.92);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  z-index:9000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  transition:background 0.3s;
+}
+.nav.scrolled{background:rgba(10,10,10,0.98);border-bottom-color:rgba(208,185,109,0.15)}
+.nav-left{display:flex;align-items:center;gap:10px}
+.nav-logo{width:32px;height:32px;object-fit:contain}
+.nav-brand{font-family:'Montserrat',sans-serif;font-weight:900;font-size:14px;letter-spacing:2px;color:var(--white-bright)}
+
+/* Hamburger */
+.hamburger{
+  width:28px;height:20px;
+  position:relative;
+  display:flex;flex-direction:column;justify-content:space-between;
+  z-index:9002;
+}
+.hamburger span{
+  display:block;width:100%;height:2px;
+  background:var(--white-bright);
+  transition:transform 0.3s ease,opacity 0.3s ease;
+  transform-origin:center;
+}
+.hamburger.active span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+
+/* Full-screen menu */
+.mobile-menu{
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  background:rgba(10,10,10,0.98);
+  z-index:9001;
+  padding:80px 24px 100px;
+  display:flex;flex-direction:column;gap:0;
+  transform:translateY(-100%);
+  transition:transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.mobile-menu.active{transform:translateY(0)}
+.mobile-menu a.menu-link{
+  display:block;
+  padding:16px 0;
+  font-family:'Montserrat',sans-serif;
+  font-size:18px;font-weight:700;
+  letter-spacing:1px;
+  color:var(--white);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.mobile-menu a.menu-link:active{color:var(--gold)}
+
+/* Services sub-section */
+.menu-services-toggle{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px 0;
+  font-family:'Montserrat',sans-serif;
+  font-size:18px;font-weight:700;
+  letter-spacing:1px;
+  color:var(--white);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.menu-services-toggle i{font-size:12px;color:var(--gold);transition:transform 0.3s}
+.menu-services-toggle.open i{transform:rotate(180deg)}
+.menu-services-panel{
+  max-height:0;overflow:hidden;
+  transition:max-height 0.4s ease;
+}
+.menu-services-panel.open{max-height:500px}
+.menu-services-panel a{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 0 12px 16px;
+  font-size:14px;font-weight:500;
+  color:var(--muted);
+  border-bottom:1px solid rgba(255,255,255,0.03);
+}
+.menu-services-panel a i{color:var(--gold);width:20px;text-align:center;font-size:13px}
+
+/* Body lock when menu open */
+body.menu-open{overflow:hidden;position:fixed;width:100%;height:100%}
+
+/* === HERO === */
+.hero{
+  position:relative;
+  width:100%;height:85svh;min-height:560px;
+  display:flex;align-items:flex-end;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:url('images/hero-team-lineup.jpg') center center/cover no-repeat;
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(
+    180deg,
+    rgba(10,10,10,0.85) 0%,
+    rgba(10,10,10,0.88) 25%,
+    rgba(10,10,10,0.92) 50%,
+    rgba(10,10,10,0.97) 100%
+  );
+}
+.hero-content{
+  position:relative;z-index:2;
+  padding:0 20px 32px;
+  width:100%;
+  box-sizing:border-box;
+  max-width:100vw;
+  overflow:hidden;
+}
+.hero-tag{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:14px;
+}
+.hero-tag::before{content:'';width:28px;height:2px;background:var(--gold);flex-shrink:0}
+.hero-tag span{
+  font-size:9px;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);
+}
+.hero-title{
+  font-family:'Montserrat',sans-serif;
+  font-size:clamp(20px, 6.5vw, 26px);font-weight:900;
+  line-height:1.1;
+  letter-spacing:-0.5px;
+  color:var(--white-bright);
+  margin-bottom:14px;
+  text-transform:uppercase;
+}
+.hero-title .gold{color:var(--gold)}
+.hero-subtitle{
+  font-size:13px;font-weight:300;
+  color:var(--muted);
+  line-height:1.6;
+  margin-bottom:20px;
+  max-width:340px;
+}
+
+/* Hero stats 2x2 */
+.hero-stats{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-bottom:20px;
+}
+.hero-stat{text-align:center;padding:8px 0}
+.hero-stat-number{
+  font-family:'Montserrat',sans-serif;
+  font-size:22px;font-weight:900;
+  color:var(--gold);
+  line-height:1;
+}
+.hero-stat-label{
+  font-size:10px;font-weight:500;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin-top:4px;
+}
+
+/* Hero CTAs */
+.hero-actions{display:flex;flex-direction:column;gap:10px}
+.btn-gold{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 24px;
+  background:var(--gold);
+  color:#0a0a0a;
+  font-family:'Montserrat',sans-serif;
+  font-size:12px;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase;
+  border-radius:2px;
+}
+.btn-emergency{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 24px;
+  background:var(--red);
+  color:var(--white-bright);
+  font-family:'Montserrat',sans-serif;
+  font-size:12px;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase;
+  border-radius:2px;
+}
+
+/* === TRUST BAR === */
+.trust-bar{
+  background:var(--dark);
+  padding:28px 20px;
+  border-top:1px solid rgba(208,185,109,0.1);
+  border-bottom:1px solid rgba(208,185,109,0.1);
+}
+.trust-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+.trust-badge{
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;gap:6px;
+  padding:12px 8px;
+}
+.trust-badge i{font-size:20px;color:var(--gold)}
+.trust-badge span{font-size:11px;font-weight:500;color:var(--white);letter-spacing:0.5px}
+
+/* === SECTION COMMON === */
+.section{padding:48px 20px}
+.section-tag{
+  display:flex;align-items:center;gap:10px;
+  font-size:9px;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:10px;
+}
+.section-tag::before{content:'';width:24px;height:2px;background:var(--gold);flex-shrink:0}
+.section-title{
+  font-family:'Montserrat',sans-serif;
+  font-size:22px;font-weight:900;
+  color:var(--white-bright);
+  line-height:1.2;
+  margin-bottom:16px;
+}
+.section-title .gold{color:var(--gold)}
+
+/* === SERVICES === */
+.services-list{display:flex;flex-direction:column;gap:12px}
+.svc-card{
+  display:block;
+  background:var(--surface);
+  border:1px solid var(--surface-2);
+  border-top:3px solid var(--gold);
+  padding:24px 20px;
+  border-radius:2px;
+}
+.svc-card-icon{font-size:22px;color:var(--gold);margin-bottom:12px}
+.svc-card h3{
+  font-family:'Montserrat',sans-serif;
+  font-size:14px;font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  color:var(--white-bright);
+  margin-bottom:8px;
+}
+.svc-card p{
+  font-size:13px;font-weight:300;
+  color:var(--muted);
+  line-height:1.5;
+  margin-bottom:12px;
+}
+.svc-card-link{
+  font-size:11px;font-weight:600;
+  letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--gold);
+}
+.svc-card-link i{margin-left:4px;font-size:10px}
+
+/* === ABOUT TEASER === */
+.about-teaser{
+  position:relative;
+  padding:56px 20px;
+  overflow:hidden;
+}
+.about-teaser-bg{
+  position:absolute;inset:0;
+  background:url('images/team-13-officers.jpg') center center/cover no-repeat;
+}
+.about-teaser-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(10,10,10,0.9) 0%,rgba(10,10,10,0.95) 100%);
+}
+.about-teaser-content{position:relative;z-index:2}
+.about-teaser p{
+  font-size:13px;font-weight:300;
+  color:var(--muted);
+  line-height:1.7;
+  margin-bottom:20px;
+}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 24px;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  font-family:'Montserrat',sans-serif;
+  font-size:11px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  border-radius:2px;
+}
+.btn-outline i{font-size:10px}
+
+/* === LEADERSHIP === */
+.founder-card{
+  position:relative;
+  width:100%;height:280px;
+  border-radius:4px;overflow:hidden;
+  margin-bottom:20px;
+}
+.founder-card-bg{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center;
+}
+.founder-card-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(0deg,rgba(10,10,10,0.95) 0%,rgba(10,10,10,0.4) 50%,rgba(10,10,10,0.2) 100%);
+}
+.founder-card-info{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:20px;z-index:2;
+}
+.founder-card-info h3{
+  font-family:'Montserrat',sans-serif;
+  font-size:18px;font-weight:900;
+  color:var(--white-bright);
+  margin-bottom:2px;
+}
+.founder-card-info span{
+  font-size:11px;font-weight:500;
+  color:var(--gold);
+  letter-spacing:1px;text-transform:uppercase;
+}
+
+/* Team grid */
+.team-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.team-card{
+  background:var(--surface);
+  border:1px solid var(--surface-2);
+  border-radius:4px;overflow:hidden;
+}
+.team-card-img{
+  width:100%;height:140px;
+  object-fit:cover;
+}
+.team-card-info{padding:12px}
+.team-card-info h4{
+  font-family:'Montserrat',sans-serif;
+  font-size:11px;font-weight:800;
+  color:var(--white-bright);
+  line-height:1.3;
+  margin-bottom:2px;
+}
+.team-card-info span{
+  font-size:9px;font-weight:500;
+  color:var(--gold);
+  letter-spacing:0.5px;
+  text-transform:uppercase;
+  line-height:1.3;
+  display:block;
+}
+
+/* === CONTACT === */
+.contact-list{display:flex;flex-direction:column;gap:16px}
+.contact-item{
+  display:flex;align-items:flex-start;gap:14px;
+}
+.contact-item i{
+  font-size:16px;color:var(--gold);
+  margin-top:3px;width:20px;text-align:center;flex-shrink:0;
+}
+.contact-item h4{
+  font-family:'Montserrat',sans-serif;
+  font-size:12px;font-weight:700;
+  color:var(--white-bright);
+  margin-bottom:4px;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+}
+.contact-item p{
+  font-size:13px;font-weight:300;
+  color:var(--muted);
+  line-height:1.6;
+}
+.contact-item a{color:var(--gold);font-weight:500}
+
+/* === FOOTER === */
+.footer{
+  background:var(--dark);
+  padding:40px 20px 80px;
+  border-top:1px solid rgba(255,255,255,0.06);
+  text-align:center;
+}
+.footer-logo{width:48px;height:48px;object-fit:contain;margin:0 auto 12px}
+.footer-brand{
+  font-family:'Montserrat',sans-serif;
+  font-size:13px;font-weight:700;
+  color:var(--white-bright);
+  letter-spacing:1px;
+  margin-bottom:4px;
+}
+.footer-reg{
+  font-size:11px;font-weight:300;
+  color:var(--muted);
+  line-height:1.6;
+  margin-bottom:12px;
+}
+.footer-copy{
+  font-size:10px;
+  color:rgba(255,255,255,0.4);
+}
+
+/* === FIXED BOTTOM BAR === */
+.bottom-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  height:52px;
+  display:flex;
+  z-index:9995;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.bottom-bar a{
+  flex:1;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-family:'Montserrat',sans-serif;
+  font-size:12px;font-weight:800;
+  letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--white-bright);
+}
+.bottom-bar .bar-call{background:var(--red)}
+.bottom-bar .bar-whatsapp{background:#25D366}
+.bottom-bar a i{font-size:16px}
+</style>
+</head>
+<body>
+
+<!-- ============ STICKY NAV ============ -->
+<nav class="nav" id="nav">
+  <div class="nav-left">
+    <img src="images/PEG-Security-Logo-no-BG.png" alt="PEG Security" class="nav-logo">
+    <span class="nav-brand">PEG SECURITY</span>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ============ MOBILE MENU ============ -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero" class="menu-link">Home</a>
+  <div class="menu-services-toggle" id="servicesToggle">Services <i class="fas fa-chevron-down"></i></div>
+  <div class="menu-services-panel" id="servicesPanel">
+    <a href="armed-response.html"><i class="fas fa-shield-halved"></i> Armed Response</a>
+    <a href="k9-unit.html"><i class="fas fa-dog"></i> K9 Specialist Unit</a>
+    <a href="cctv.html"><i class="fas fa-video"></i> CCTV Monitoring</a>
+    <a href="access-control.html"><i class="fas fa-fingerprint"></i> Access Control</a>
+    <a href="site-guarding.html"><i class="fas fa-building-shield"></i> Site Guarding</a>
+    <a href="event-security.html"><i class="fas fa-calendar-check"></i> Event Security</a>
+    <a href="riot-control.html"><i class="fas fa-helmet-safety"></i> Riot & Tactical</a>
+    <a href="drone-surveillance.html"><i class="fas fa-satellite-dish"></i> Drone Surveillance</a>
+  </div>
+  <a href="#about" class="menu-link">About</a>
+  <a href="#leadership" class="menu-link">Leadership</a>
+  <a href="#contact" class="menu-link">Contact</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag sr"><span>Mpumalanga's Premier Security Force</span></div>
+    <h1 class="hero-title sr">The Force Behind Your <span class="gold">Safety</span></h1>
+    <p class="hero-subtitle sr">PEG Security delivers armed response, K9 units, tactical operations, and 24/7 monitoring across Mpumalanga. PSIRA registered. Battle-tested. Always ready.</p>
+    <div class="hero-stats sr">
+      <div class="hero-stat">
+        <div class="hero-stat-number">500+</div>
+        <div class="hero-stat-label">Officers</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">24/7</div>
+        <div class="hero-stat-label">Response</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">6</div>
+        <div class="hero-stat-label">Sectors</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number"><i class="fas fa-shield-halved" style="font-size:0.7em"></i></div>
+        <div class="hero-stat-label">PSIRA Certified</div>
+      </div>
+    </div>
+    <div class="hero-actions sr">
+      <a href="#contact" class="btn-gold"><i class="fas fa-clipboard-check"></i> Request Assessment</a>
+      <a href="tel:0794139180" class="btn-emergency"><i class="fas fa-phone-alt"></i> Call Emergency</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST BAR ============ -->
+<div class="trust-bar">
+  <div class="trust-grid">
+    <div class="trust-badge sr">
+      <i class="fas fa-shield-halved"></i>
+      <span>PSIRA 2590032</span>
+    </div>
+    <div class="trust-badge sr">
+      <i class="fas fa-dog"></i>
+      <span>Belgian Malinois K9</span>
+    </div>
+    <div class="trust-badge sr">
+      <i class="fas fa-certificate"></i>
+      <span>Certified Handlers</span>
+    </div>
+    <div class="trust-badge sr">
+      <i class="fas fa-award"></i>
+      <span>BBBEE Level 1</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<section class="section" id="services">
+  <div class="section-tag sr">What We Do</div>
+  <h2 class="section-title sr">Our <span class="gold">Services</span></h2>
+  <div class="services-list">
+
+    <a href="armed-response.html" class="svc-card sr">
+      <div class="svc-card-icon"><i class="fas fa-shield-halved"></i></div>
+      <h3>Armed Response</h3>
+      <p>24/7 rapid deployment tactical teams with GPS-tracked vehicles and PSIRA Grade A officers.</p>
+      <span class="svc-card-link">Learn More <i class="fas fa-chevron-right"></i></span>
+    </a>
+
+    <a href="k9-unit.html" class="svc-card sr">
+      <div class="svc-card-icon"><i class="fas fa-dog"></i></div>
+      <h3>K9 Specialist Unit</h3>
+      <p>Belgian Malinois trained patrol dogs for narcotics detection, explosives, and perimeter sweeps.</p>
+      <span class="svc-card-link">Learn More <i class="fas fa-chevron-right"></i></span>
+    </a>
+
+    <a href="cctv.html" class="svc-card sr">
+      <div class="svc-card-icon"><i class="fas fa-video"></i></div>
+      <h3>CCTV Monitoring</h3>
+      <p>24/7 surveillance with remote monitoring, HD camera systems, and real-time incident alerts.</p>
+      <span class="svc-card-link">Learn More <i class="fas fa-chevron-right"></i></span>
+    </a>
+
+    <a href="access-control.html" class="svc-card sr">
+      <div class="svc-card-icon"><i class="fas fa-fingerprint"></i></div>
+      <h3>Access Control</h3>
+      <p>Biometric systems, visitor management, RFID entry, and boom gate operations.</p>
+      <span class="svc-card-link">Learn More <i class="fas fa-chevron-right"></i></span>
+    </a>
+
+    <a href="site-guarding.html" class="svc-card sr">
+      <div class="svc-card-icon"><i class="fas fa-building-shield"></i></div>
+      <h3>Site Guarding</h3>
+      <p>Static guard posts, construction site protection, and scheduled mobile patrol rounds.</p>
+      <span class="svc-card-link">Learn More <i class="fas fa-chevron-right"></i></span>
+    </a>
+
+    <a href="event-security.html" class="svc-card sr">
+      <div class="svc-card-icon"><i class="fas fa-calendar-check"></i></div>
+      <h3>Event Security</h3>
+      <p>Crowd management, VIP protection, and access point control for events of all sizes.</p>
+      <span class="svc-card-link">Learn More <i class="fas fa-chevron-right"></i></span>
+    </a>
+
+    <a href="riot-control.html" class="svc-card sr">
+      <div class="svc-card-icon"><i class="fas fa-helmet-safety"></i></div>
+      <h3>Riot & Tactical</h3>
+      <p>Shield formations, crowd control, and civil unrest response by specialised tactical units.</p>
+      <span class="svc-card-link">Learn More <i class="fas fa-chevron-right"></i></span>
+    </a>
+
+    <a href="drone-surveillance.html" class="svc-card sr">
+      <div class="svc-card-icon"><i class="fas fa-satellite-dish"></i></div>
+      <h3>Drone Surveillance</h3>
+      <p>Aerial monitoring, thermal imaging, and perimeter scanning for large-scale security operations.</p>
+      <span class="svc-card-link">Learn More <i class="fas fa-chevron-right"></i></span>
+    </a>
+
+  </div>
+</section>
+
+<!-- ============ ABOUT TEASER ============ -->
+<section class="about-teaser" id="about">
+  <div class="about-teaser-bg"></div>
+  <div class="about-teaser-overlay"></div>
+  <div class="about-teaser-content">
+    <div class="section-tag sr">Who We Are</div>
+    <h2 class="section-title sr">About PEG <span class="gold">Security</span></h2>
+    <p class="sr">Founded and led by Vusi Zwane, PEG Security is a 100% black-owned, PSIRA-certified security firm rooted in community trust and operational excellence. With over 500 trained officers, a fleet of 50+ GPS-tracked vehicles, and operations across six sectors in Mpumalanga, PEG delivers protection that is battle-tested and always ready.</p>
+    <a href="about-v2.html" class="btn-outline sr">Learn More <i class="fas fa-arrow-right"></i></a>
+  </div>
+</section>
+
+<!-- ============ LEADERSHIP ============ -->
+<section class="section" id="leadership">
+  <div class="section-tag sr">Our Team</div>
+  <h2 class="section-title sr">Leadership <span class="gold">Team</span></h2>
+
+  <!-- Founder -->
+  <div class="founder-card sr">
+    <div class="founder-card-bg" style="background-image:url('images/vusi-desk-office.jpg')"></div>
+    <div class="founder-card-overlay"></div>
+    <div class="founder-card-info">
+      <h3>Vusi Zwane</h3>
+      <span>Founder & Managing Director</span>
+    </div>
+  </div>
+
+  <!-- Team grid -->
+  <div class="team-grid">
+    <div class="team-card sr">
+      <img src="images/samkelisiwe-selepe.jpg" alt="Trudie Van Der Bank" class="team-card-img" loading="lazy">
+      <div class="team-card-info">
+        <h4>Trudie Van Der Bank</h4>
+        <span>Group CEO</span>
+      </div>
+    </div>
+    <div class="team-card sr">
+      <img src="images/david-townsend.jpg" alt="David Townsend" class="team-card-img" loading="lazy">
+      <div class="team-card-info">
+        <h4>David Townsend</h4>
+        <span>COO</span>
+      </div>
+    </div>
+    <div class="team-card sr">
+      <img src="images/team-portrait-vusi.jpg" alt="Goodman Mabanga" class="team-card-img" loading="lazy">
+      <div class="team-card-info">
+        <h4>Goodman Mabanga</h4>
+        <span>Operations Manager</span>
+      </div>
+    </div>
+    <div class="team-card sr">
+      <img src="images/office-woman-reviewing-files.jpg" alt="Samkelisiwe Selepe" class="team-card-img" loading="lazy">
+      <div class="team-card-info">
+        <h4>Samkelisiwe Selepe</h4>
+        <span>Head of Marketing</span>
+      </div>
+    </div>
+    <div class="team-card sr">
+      <img src="images/team-portrait-03.jpg" alt="Johanna Van Der Bank" class="team-card-img" loading="lazy">
+      <div class="team-card-info">
+        <h4>Johanna Van Der Bank</h4>
+        <span>Tender Admin</span>
+      </div>
+    </div>
+    <div class="team-card sr">
+      <img src="images/team-portrait-01.jpg" alt="Nadine Kuhn" class="team-card-img" loading="lazy">
+      <div class="team-card-info">
+        <h4>Nadine Kuhn</h4>
+        <span>Fleet Manager</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact" style="background:var(--dark)">
+  <div class="section-tag sr">Get in Touch</div>
+  <h2 class="section-title sr">Contact <span class="gold">Us</span></h2>
+  <div class="contact-list">
+    <div class="contact-item sr">
+      <i class="fas fa-map-marker-alt"></i>
+      <div>
+        <h4>Head Office</h4>
+        <p>9A Strydom Street, Ward 8<br>Standerton, 2340<br>Mpumalanga, South Africa</p>
+      </div>
+    </div>
+    <div class="contact-item sr">
+      <i class="fas fa-phone-alt"></i>
+      <div>
+        <h4>24/7 Emergency</h4>
+        <p>Mobile: <a href="tel:0794139180">079 413 9180</a><br>Office: <a href="tel:0130012849">013 001 2849</a></p>
+      </div>
+    </div>
+    <div class="contact-item sr">
+      <i class="fas fa-envelope"></i>
+      <div>
+        <h4>Email</h4>
+        <p><a href="mailto:vusiz@pegholdings.co.za">vusiz@pegholdings.co.za</a></p>
+      </div>
+    </div>
+    <div class="contact-item sr">
+      <i class="fas fa-clock"></i>
+      <div>
+        <h4>Operating Hours</h4>
+        <p>Emergency Response: 24/7/365<br>Office: Mon - Fri 08:00 - 17:00<br>Saturday: 08:00 - 13:00</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <img src="images/PEG-Security-Logo-no-BG.png" alt="PEG Security" class="footer-logo" loading="lazy">
+  <div class="footer-brand">PEG Security (Pty) Ltd</div>
+  <div class="footer-reg">Reg: 2015/215716/07 | PSIRA: 2590032</div>
+  <div class="footer-copy">&copy; 2026 PEG Security. All Rights Reserved.</div>
+</footer>
+
+<!-- ============ FIXED BOTTOM BAR ============ -->
+<div class="bottom-bar">
+  <a href="tel:0794139180" class="bar-call"><i class="fas fa-phone-alt"></i> CALL NOW</a>
+  <a href="https://wa.me/27794139180" class="bar-whatsapp" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WHATSAPP</a>
+</div>
+
+<!-- ============ JAVASCRIPT ============ -->
+<script>
+(function(){
+  var hamburger=document.getElementById('hamburger');
+  var menu=document.getElementById('mobileMenu');
+  var servicesToggle=document.getElementById('servicesToggle');
+  var servicesPanel=document.getElementById('servicesPanel');
+  var nav=document.getElementById('nav');
+  var scrollY=0;
+
+  // Hamburger toggle
+  hamburger.addEventListener('click',function(){
+    hamburger.classList.toggle('active');
+    menu.classList.toggle('active');
+    if(menu.classList.contains('active')){
+      scrollY=window.pageYOffset;
+      document.body.classList.add('menu-open');
+      document.body.style.top=-scrollY+'px';
+    }else{
+      document.body.classList.remove('menu-open');
+      document.body.style.top='';
+      window.scrollTo(0,scrollY);
+    }
+  });
+
+  // Close menu on link click
+  menu.querySelectorAll('a.menu-link').forEach(function(a){
+    a.addEventListener('click',function(){
+      hamburger.classList.remove('active');
+      menu.classList.remove('active');
+      document.body.classList.remove('menu-open');
+      document.body.style.top='';
+      window.scrollTo(0,scrollY);
+    });
+  });
+
+  // Services sub-toggle
+  servicesToggle.addEventListener('click',function(){
+    servicesToggle.classList.toggle('open');
+    servicesPanel.classList.toggle('open');
+  });
+
+  // Nav scroll state
+  window.addEventListener('scroll',function(){
+    if(window.pageYOffset>40){nav.classList.add('scrolled')}
+    else{nav.classList.remove('scrolled')}
+  },{passive:true});
+
+  // IntersectionObserver scroll reveal
+  if('IntersectionObserver' in window){
+    var observer=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    },{threshold:0.15,rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.sr').forEach(function(el){observer.observe(el)});
+  }else{
+    document.querySelectorAll('.sr').forEach(function(el){el.classList.add('visible')});
+  }
+})();
+</script>
+</body>
+</html>
