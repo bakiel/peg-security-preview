@@ -82,7 +82,7 @@ Replace the YouTube ID in the iframe src:
 ### Update Contact Info
 Edit the contact section in `index.html`:
 ```html
-<p>Emergency: 079 413 9180<br>Office: 013 001 2849</p>
+<p>Emergency: 013 001 2849<br>Office: 013 001 2849</p>
 ```
 
 ### Modify Colours
